@@ -177,10 +177,20 @@ $('entrar').onclick=async()=>{
   const email=$('email').value.trim(),password=$('senha').value;
   if(!email||!password){$('msg').textContent='Informe e-mail e senha.';return}
   $('entrar').disabled=true;
-  const {error}=await db.auth.signInWithPassword({email,password});
-  $('entrar').disabled=false;
-  $('msg').textContent=error?'Não foi possível entrar. Confira e-mail e senha. ('+error.message+')':'';
-  if(!error)await load();
+  $('msg').textContent='Verificando acesso…';
+  try{
+    const {error}=await db.auth.signInWithPassword({email,password});
+    if(error){
+      const m=String(error.message||'');
+      if(/invalid login credentials/i.test(m)) $('msg').textContent='E-mail ou senha incorretos. Confira os dados e tente novamente.';
+      else if(/email not confirmed/i.test(m)) $('msg').textContent='Este e-mail ainda não foi confirmado. Verifique sua caixa de entrada ou peça ao administrador para conferir a confirmação no Supabase.';
+      else $('msg').textContent='Falha no acesso: '+m;
+      return;
+    }
+    $('msg').textContent='Acesso confirmado. Carregando seus dados…';
+    await load();
+  }catch(err){$('msg').textContent='Falha de conexão: '+(err?.message||'verifique sua internet e tente novamente.');}
+  finally{$('entrar').disabled=false;}
 };
 let corSelecionada='Azul';
 function modoAuth(cadastro){

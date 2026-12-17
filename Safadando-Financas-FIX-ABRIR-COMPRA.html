@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safadando Finanças</title>
+<style>
+:root{--bg:#080d1c;--panel:#111a2e;--panel2:#17233c;--ink:#f5f7ff;--muted:#9eabc5;--line:rgba(190,207,255,.13);--violet:#3b82f6;--cyan:#60a5fa;--accent:#3b82f6;--accent2:#60a5fa;--danger:#ff8b9a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgba(87,78,190,.25),transparent 38%),radial-gradient(ellipse at 88% 85%,rgba(38,177,164,.13),transparent 35%),var(--bg);color:var(--ink);font:15px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1240px;margin:auto;padding:28px}h1{font-size:26px;letter-spacing:-.8px}h2{font-size:18px;margin:0 0 12px}p{line-height:1.55}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:0 18px 55px rgba(0,0,0,.18);overflow-x:auto}.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:14px}.grid .card{margin:0}b.n{display:block;font-size:25px;margin:7px 0}small,.m{color:var(--muted)}button,input,select{font:inherit;border-radius:11px;border:1px solid var(--line);padding:12px 14px;background:#0c1528;color:var(--ink)}input,select{width:100%;margin:6px 0 13px}button{cursor:pointer;transition:.18s ease}button:hover{transform:translateY(-1px);border-color:rgba(139,124,255,.65)}button:disabled{opacity:.55;cursor:wait}textarea{font:inherit;border-radius:11px;border:1px solid var(--line);padding:12px 14px;background:#0c1528;color:var(--ink);width:100%;margin:6px 0 13px;resize:vertical}.celebracao{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#060b18dd;overflow:hidden}.celebracao-msg{position:relative;z-index:2;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px;max-width:440px;margin:18px;box-shadow:0 20px 80px #0009}.confetes i{position:absolute;top:-15px;left:calc(var(--x)*1%);width:8px;height:14px;background:hsl(calc(var(--i)*31),85%,65%);animation:cair 3s linear var(--d) infinite;transform:rotate(calc(var(--i)*19deg))}@keyframes cair{to{transform:translateY(110vh) rotate(760deg)}}.p{background:linear-gradient(110deg,var(--accent),var(--accent2));color:#101522;border:0;font-weight:800}.wide{width:100%;padding:13px 16px}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}nav{margin-bottom:14px}[hidden]{display:none!important}label{display:block;color:#c5cee2;font-size:13px;font-weight:600;margin-top:4px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:#b9c6df;font-size:12px;text-transform:uppercase;letter-spacing:.06em}.bar{height:10px;border-radius:8px;background:var(--accent);min-width:2px}.bar.g{background:var(--accent2)}#login{max-width:none;background:transparent;border:0;box-shadow:none;padding:0;margin:0}.entry-shell{min-height:calc(100vh - 56px);display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}.brand-side{padding:34px 12px}.brand-mark{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));font-size:25px;font-weight:900;box-shadow:0 12px 35px #5147ad55}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;margin:30px 0 14px}.brand-side h1{font-size:clamp(42px,5.4vw,70px);line-height:1.02;letter-spacing:-3px;max-width:640px;margin:0}.brand-side h1 span{background:linear-gradient(90deg,#a99dff,#67e2d3);background-clip:text;color:transparent}.lead{font-size:17px;color:#aab7d0;max-width:500px;margin:22px 0 32px}.feature-list{display:grid;gap:13px;max-width:490px}.feature{display:flex;gap:12px;align-items:center;color:#d5def0}.feature-icon{width:34px;height:34px;border-radius:11px;background:#ffffff0c;border:1px solid var(--line);display:grid;place-items:center;color:var(--cyan)}.auth-card{max-width:470px;width:100%;justify-self:end;padding:30px;background:linear-gradient(155deg,var(--panel2),var(--panel));border:1px solid rgba(188,201,255,.18);border-radius:24px;box-shadow:0 25px 80px #0006}.auth-card h2{font-size:25px;letter-spacing:-.6px}.auth-sub{color:var(--muted);margin:-3px 0 23px}.switch{display:flex;background:#0b1426;border:1px solid var(--line);border-radius:12px;padding:4px;margin:20px 0}.switch button{flex:1;border:0;background:transparent;color:var(--muted);padding:10px}.switch button.active{background:#283354;color:#fff;box-shadow:0 2px 8px #0003}.auth-foot{font-size:12px;color:#8492ad;text-align:center;margin-top:17px}.security-note{display:flex;gap:9px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;background:#ffffff06;color:#aab7d0;font-size:12px;margin-top:18px}.color-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:8px 0 15px}.color-choice{height:36px;border-radius:10px;border:2px solid transparent;padding:0}.color-choice[aria-pressed="true"]{outline:2px solid white;outline-offset:2px}.msg{max-width:600px;margin:14px auto;color:#ffd1d7;text-align:center}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.topbrand{display:flex;align-items:center;gap:12px}.topbrand .brand-mark{width:42px;height:42px;border-radius:13px;font-size:18px}.topbrand h1{margin:0;font-size:20px}.theme-picker{display:flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid var(--line);border-radius:999px}.theme-picker span{font-size:11px;color:var(--muted);white-space:nowrap}.theme-dot{width:22px;height:22px;padding:0;border:2px solid #ffffff55;border-radius:50%;min-width:22px}.theme-dot[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);font-size:12px}dialog.card{width:min(620px,calc(100vw - 24px));max-height:88vh;overflow:auto}#df{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}#df label{grid-column:1/-1;margin-bottom:-7px}#df input,#df select,#df textarea{margin:0 0 7px;min-width:0}#df textarea{grid-column:1/-1}#df .full{grid-column:1/-1}.table-wrap{width:100%;overflow-x:auto}nav{gap:7px}nav button{padding:10px 12px}@media(max-width:650px){main{padding:12px}.topbar{align-items:flex-start;flex-direction:column}.topbar>.row{width:100%;justify-content:space-between}.card{padding:14px;border-radius:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}#df{grid-template-columns:1fr}#df label,#df textarea{grid-column:1}}
+@media(max-width:850px){main{padding:18px}.entry-shell{grid-template-columns:1fr;gap:18px;min-height:auto}.brand-side{padding:22px 4px 0}.brand-side h1{font-size:46px}.lead{font-size:15px;margin:16px 0 20px}.feature-list{display:none}.auth-card{justify-self:center;margin:0 auto 30px}.eyebrow{margin:22px 0 12px}}
+</style>
+</head>
+<body>
+<main>
+<div id="login">
+  <div class="entry-shell">
+    <section class="brand-side">
+      <div class="brand-mark">S</div>
+      <div class="eyebrow">Finanças em família · acesso privado</div>
+      <h1>Dinheiro sob controle.<br><span>Família em sintonia.</span></h1>
+      <p class="lead">Um só lugar para acompanhar compras, pagamentos e limites. Transparência para todos, organização para quem administra.</p>
+      <div class="feature-list">
+        <div class="feature"><span class="feature-icon">↗</span><span>Veja o que está em aberto e o que já foi pago.</span></div>
+        <div class="feature"><span class="feature-icon">◎</span><span>Acompanhe os gastos por familiar e categoria.</span></div>
+        <div class="feature"><span class="feature-icon">⌁</span><span>Receba uma chamada de atenção ao atingir o limite.</span></div>
+      </div>
+    </section>
+    <section class="auth-card">
+      <div class="pill">ÁREA EXCLUSIVA DA FAMÍLIA</div>
+      <div class="switch"><button id="tabEntrar" class="active" type="button">Entrar</button><button id="tabCadastro" type="button">Criar acesso</button></div>
+      <section id="formEntrar">
+        <h2>Bem-vindo de volta.</h2><p class="auth-sub">Entre para acessar seu painel financeiro.</p>
+        <label for="email">E-mail</label><input id="email" type="email" autocomplete="username" placeholder="voce@email.com" required>
+        <label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+        <button class="p wide" id="entrar">Acessar minha conta <span aria-hidden="true">→</span></button>
+      </section>
+      <section id="formCadastro" hidden>
+        <h2>Seu acesso começa aqui.</h2><p class="auth-sub">Crie seu cadastro. Um administrador libera sua entrada.</p>
+        <label for="novoNome">Como devemos chamar você?</label><input id="novoNome" maxlength="40" placeholder="Seu nome" autocomplete="name" required>
+        <label for="novoEmail">E-mail</label><input id="novoEmail" type="email" placeholder="voce@email.com" autocomplete="email" required>
+        <label for="novaSenha">Crie uma senha (mínimo 6 caracteres)</label><input id="novaSenha" type="password" minlength="6" placeholder="Crie uma senha" autocomplete="new-password" required>
+        <label>Escolha sua cor de identificação</label><div class="color-grid" id="cores"><button class="color-choice" type="button" data-cor="Azul" style="background:#4387f5" aria-label="Azul" aria-pressed="true"></button><button class="color-choice" type="button" data-cor="Verde" style="background:#24ad83" aria-label="Verde" aria-pressed="false"></button><button class="color-choice" type="button" data-cor="Roxo" style="background:#9277f5" aria-label="Roxo" aria-pressed="false"></button><button class="color-choice" type="button" data-cor="Laranja" style="background:#f39a4a" aria-label="Laranja" aria-pressed="false"></button><button class="color-choice" type="button" data-cor="Rosa" style="background:#ec75b3" aria-label="Rosa" aria-pressed="false"></button><button class="color-choice" type="button" data-cor="Marrom" style="background:#a77954" aria-label="Marrom" aria-pressed="false"></button></div>
+        <button class="p wide" id="cadastrar">Solicitar meu acesso →</button>
+        <div class="security-note"><span>✦</span><span>Seu cadastro ficará pendente até a aprovação de um dos administradores. Seus dados não ficam visíveis para outros familiares antes da liberação.</span></div>
+      </section>
+      <p class="auth-foot">Acesso protegido por autenticação · Safadando Finanças</p>
+    </section>
+  </div>
+</div>
+<div id="app" hidden><div class="topbar"><div class="topbrand"><div class="brand-mark">S</div><h1>Safadando Finanças</h1></div><div class="row"><span class="pill" id="usuarioAtual"></span><div class="theme-picker" aria-label="Escolher cor do aplicativo"><span>Cor do app</span><button class="theme-dot" type="button" data-theme="Azul" style="background:#3b82f6" aria-label="Azul" title="Azul"></button><button class="theme-dot" type="button" data-theme="Rosa" style="background:#ec4899" aria-label="Rosa" title="Rosa"></button><button class="theme-dot" type="button" data-theme="Amarelo" style="background:#facc15" aria-label="Amarelo" title="Amarelo"></button><button class="theme-dot" type="button" data-theme="Verde" style="background:#22c55e" aria-label="Verde" title="Verde"></button></div><button id="sair">Sair</button></div></div><nav class="row" id="nav"></nav><p class="m" id="dica"></p><div id="view"></div></div>
+<p id="msg" class="msg" role="status" aria-live="polite"></p>
+<dialog id="dlg" class="card"><h2 id="dt"></h2><div id="df" class="row"></div><div class="row" style="margin-top:12px"><button class="p" id="ok">Confirmar</button><button id="no">Cancelar</button></div></dialog>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db=supabase.createClient(
+  'https://pjyvvzvjknerbbwzpurf.supabase.co',
+  'sb_publishable_ESLDOpATB3BGxE_dgAkygQ_O1jDL0HS'
+);
+const $=id=>document.getElementById(id);
+const R=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CORES={Azul:'#3b82f6',Verde:'#22a06b',Roxo:'#8b5cf6',Laranja:'#f97316',Rosa:'#ec4899',Marrom:'#92602f'};
+const TEMAS={
+  Azul:{accent:'#3b82f6',accent2:'#60a5fa',ink:'#f5f7ff',bg:'#080d1c',panel:'#111a2e',panel2:'#17233c'},
+  Rosa:{accent:'#ec4899',accent2:'#f9a8d4',ink:'#fff3fa',bg:'#1c0b17',panel:'#321326',panel2:'#48203a'},
+  Amarelo:{accent:'#facc15',accent2:'#fde68a',ink:'#fffbea',bg:'#191506',panel:'#30270d',panel2:'#453713'},
+  Verde:{accent:'#22c55e',accent2:'#86efac',ink:'#effff4',bg:'#06170f',panel:'#102b1d',panel2:'#183a28'}
+};
+function aplicarTema(nomeTema){
+  const tema=TEMAS[nomeTema]||TEMAS.Azul;
+  document.documentElement.style.setProperty('--accent',tema.accent);
+  document.documentElement.style.setProperty('--accent2',tema.accent2);
+  document.documentElement.style.setProperty('--violet',tema.accent);
+  document.documentElement.style.setProperty('--cyan',tema.accent2);
+  document.documentElement.style.setProperty('--bg',tema.bg);
+  document.documentElement.style.setProperty('--panel',tema.panel);
+  document.documentElement.style.setProperty('--panel2',tema.panel2);
+  document.documentElement.style.setProperty('--ink',tema.ink);
+  document.querySelectorAll('[data-theme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===nomeTema)));
+  if(eu?.id) localStorage.setItem('safadando_tema_'+eu.id,nomeTema);
+}
+let P=[],L=[],C=[],EP=[],TC=[],TP=[],TH=[],OU=[],eu=null,aba='Visão geral',tierSettings={max_points:10000,points_per_100:10};
+const admin=()=>eu?.role==='admin';
+const vivos=()=>L.filter(x=>!x.estornado_em);
+const nome=id=>P.find(p=>p.id===id)?.username||'Usuário';
+const aberto=id=>vivos().filter(x=>!x.pago&&(!id||x.user_id===id)).reduce((a,x)=>a+Math.max(0,Number(x.valor)-pagoNo(x.id)),0);
+const pagoNo=id=>EP.filter(p=>String(p.entry_id)===String(id)).reduce((a,p)=>a+Number(p.amount),0);
+const hoje=()=>new Date().toLocaleDateString('sv');
+const data=d=>d?new Date(d.length===10?d+'T12:00':d).toLocaleDateString('pt-BR'):'—';
+const dh=d=>d?new Date(d).toLocaleString('pt-BR'):'—';
+const tierNome=n=>TC.find(t=>Number(t.tier_no)===Number(n))?.name||'Ferro';
+const tierUser=id=>TP.find(t=>t.user_id===id)||{points:0,current_tier:1};
+async function load(){
+  $('msg').textContent='';
+  const {data:{user},error:authError}=await db.auth.getUser();
+  if(authError){$('msg').textContent='Falha na autenticação: '+authError.message;return}
+  if(!user){$('login').hidden=false;$('app').hidden=true;$('sair').hidden=true;return}
+  const specs=[
+    ['perfis',db.from('profiles').select('*')],
+    ['lançamentos',db.from('entries').select('*').order('created_at',{ascending:false})],
+    ['categorias',db.from('categories').select('*').order('name')],
+    ['pagamentos',db.from('entry_payments').select('*').order('paid_at',{ascending:false})],
+    ['níveis',db.from('tier_config').select('*').order('tier_no')],
+    ['pontuação',db.from('tier_progress').select('*')],
+    ['histórico de níveis',db.from('tier_history').select('*').order('created_at',{ascending:false}).limit(100)],
+    ['configurações',db.from('tier_settings').select('*').eq('id',1).maybeSingle()],
+    ['ouvidoria',db.from('ouvidoria').select('*').order('created_at',{ascending:false})]
+  ];
+  const results=await Promise.all(specs.map(async ([name,promise])=>({name,...await promise})));
+  const critical=results.filter((r,i)=>[0,1,3].includes(i)&&r.error);
+  if(critical.length){$('msg').textContent='Não foi possível carregar '+critical.map(x=>x.name).join(' e ')+': '+critical[0].error.message;return;}
+  const get=(i, fallback)=>results[i].error?fallback:results[i].data;
+  P=get(0,[] )||[];L=get(1,[])||[];C=get(2,[])||[];EP=get(3,[])||[];TC=get(4,[])||[];TP=get(5,[])||[];TH=get(6,[])||[];tierSettings=get(7,tierSettings)||tierSettings;OU=get(8,[])||[];
+  eu=P.find(p=>p.id===user.id)||null;
+  if(eu&&eu.role!=='admin'&&eu.approved===false){await db.auth.signOut();$('login').hidden=false;$('app').hidden=true;modoAuth(false);$('msg').textContent='Cadastro recebido. Aguarde a aprovação de um administrador.';return;}
+  if(!eu){$('login').hidden=true;$('app').hidden=true;$('sair').hidden=false;$('msg').textContent='Seu perfil ainda não foi criado. Peça a um administrador para verificar o cadastro.';return;}
+  $('login').hidden=true;$('app').hidden=false;$('sair').hidden=false;$('usuarioAtual').textContent=eu.username||'Conta';
+  aplicarTema(localStorage.getItem('safadando_tema_'+eu.id)||'Azul');verificarConquista();draw();
+  const optional=results.filter((r,i)=>i>1&&r.error);
+  if(optional.length)$('msg').textContent='Alguns recursos estão indisponíveis ('+optional.map(x=>x.name).join(', ')+'). Compras e pagamentos continuam acessíveis.';
+}
+const card=(t,v,s='')=>`<div class="card">${t}<b class="n">${v}</b><small>${s}</small></div>`;
+const barra=(r,v,max,c='')=>`<tr><td>${E(r)}</td><td style="width:60%"><div class="bar ${c}" style="width:${Math.max(0,Math.min(100,v/max*100))}%"></div></td><td>${R(v)}</td></tr>`;
+function progresso(p){const atual=tierUser(p.id),prox=TC.find(t=>Number(t.min_points)>Number(atual.points)),cfg=TC.find(t=>Number(t.tier_no)===Number(atual.current_tier)),faixaAtual=Number(cfg?.min_points||0),faixaProxima=Number(prox?.min_points||faixaAtual);const pct=prox?Math.max(0,Math.min(100,(Number(atual.points)-faixaAtual)/Math.max(1,faixaProxima-faixaAtual)*100)):100;return `<div class="card"><div class="row" style="justify-content:space-between"><b>${E(p.username)}</b><strong>${E(tierNome(atual.current_tier))}</strong></div><p>${E(cfg?.message||'Continue avançando!')}</p><p>${Number(atual.points).toLocaleString('pt-BR',{maximumFractionDigits:2})} pontos ${prox?'· Próximo: '+E(prox.name)+' ('+Number(prox.min_points).toLocaleString('pt-BR')+')':'· Nível máximo atual'}</p><div style="height:12px;background:#ffffff18;border-radius:99px;overflow:hidden"><div class="bar" style="height:12px;width:${pct}%"></div></div><small>${pct.toFixed(1)}% de progresso</small>${admin()?`<div class="row" style="margin-top:10px"><button data-a="nivel" data-id="${p.id}">Ajustar nível</button></div>`:''}</div>`}
+function verificarConquista(){
+ const evento=TH.find(x=>x.user_id===eu?.id&&x.event_type==='pagamento'&&Number(x.new_tier)>Number(x.previous_tier||1));
+ if(!evento||Date.now()-new Date(evento.created_at).getTime()>90000)return;
+ const chave='safadando_conquista_'+evento.id;if(localStorage.getItem(chave))return;localStorage.setItem(chave,'1');
+ const nivel=tierNome(evento.new_tier);const box=document.createElement('div');box.className='celebracao';box.innerHTML=`<div class="celebracao-msg"><h2>🎉 Novo nível alcançado!</h2><p>${E(nome(evento.user_id))} chegou ao nível <b>${E(nivel)}</b>!</p><p>${E(TC.find(t=>Number(t.tier_no)===Number(evento.new_tier))?.message||'Parabéns pela conquista!')}</p><button type="button" id="fecharCelebracao">Continuar</button></div><div class="confetes">${Array.from({length:42},(_,i)=>`<i style="--i:${i};--x:${(i*37)%100};--d:${(i%9)*.17}s"></i>`).join('')}</div>`;document.body.appendChild(box);box.querySelector('#fecharCelebracao').onclick=()=>box.remove();setTimeout(()=>box.remove(),9000);
+}
+function draw(){
+  const abas=['Visão geral','Lançamentos','Familiares','Níveis','Ouvidoria'];if(admin())abas.push('Aprovações','Categorias');
+  const respostasPendentes=admin()?0:OU.filter(o=>o.user_id===eu?.id&&o.status==='Respondida'&&o.response).length;$('nav').innerHTML=abas.map(n=>`<button class="${n===aba?'p':''}" data-aba="${n}">${n==='Ouvidoria'&&respostasPendentes?`Ouvidoria (${respostasPendentes})`:n}</button>`).join('')+(admin()?'<button data-a="novo">+ Nova compra</button>':'');
+  const btnNovo=$('nav').querySelector('[data-a="novo"]');if(btnNovo)btnNovo.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();abrirNovaCompra()});
+  $('dica').textContent=aba==='Ouvidoria'?'Canal de manifestação e acompanhamento.':aba==='Níveis'?'Ranking, pontos e evolução da família.':aba==='Categorias'?'Gerencie as categorias de compras.':'Acompanhe compras, pagamentos e limites.';
+  const mes=hoje().slice(0,7),m=d=>d?new Date(d).toLocaleDateString('sv').slice(0,7):'';
+  const soma=f=>vivos().filter(f).reduce((a,x)=>a+Number(x.valor),0),venc=vivos().filter(x=>!x.pago&&x.vence<hoje()),fam=P;let h='';
+  if(aba==='Visão geral'){
+    const meses=[...Array(6)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);return d.toLocaleDateString('sv').slice(0,7)});
+    const s=meses.map(k=>[k.slice(5)+'/'+k.slice(2,4),soma(x=>m(x.created_at)===k),EP.filter(x=>m(x.paid_at)===k).reduce((a,x)=>a+Number(x.amount),0)]),max=Math.max(1,...s.flatMap(x=>[x[1],x[2]]));
+    h=`<div class="grid">${card('Em aberto',R(aberto()))}${card('Vencido',R(venc.reduce((a,x)=>a+Number(x.valor)-pagoNo(x.id),0)),venc.length+' lançamento(s)')}${card('Compras no mês',R(soma(x=>m(x.created_at)===mes)))}${card('Pago no mês',R(EP.filter(x=>m(x.paid_at)===mes).reduce((a,x)=>a+Number(x.amount),0)))}</div><div class="card"><h2>6 meses: compras e pagamentos</h2><table>${s.map(x=>barra(x[0]+' compras',x[1],max)+barra(x[0]+' pagos',x[2],max,'g')).join('')}</table></div>`;
+    const mx=Math.max(1,...fam.map(p=>aberto(p.id)));h+=`<div class="card"><h2>Pendência por familiar</h2><table>${fam.map(p=>barra(p.username,aberto(p.id),mx)).join('')}</table></div>`;
+    const al=fam.filter(p=>p.limite!=null&&aberto(p.id)>=Number(p.limite));h+=`<div class="card"><h2>Alertas</h2>${al.map(p=>`<p>🚨 Seu limite acabou! Pare de safadar para cima de mim! 😏💳 — ${E(p.username)}</p>`).join('')}${venc.map(x=>`<p>Vencido — ${E(nome(x.user_id))}: ${E(x.descricao)} (${data(x.vence)})</p>`).join('')||(!al.length?'Nenhum familiar atingiu o limite.':'')}</div>`;const respostas=admin()?[]:OU.filter(o=>o.user_id===eu?.id&&o.status==='Respondida'&&o.response);if(respostas.length)h+=`<div class="card"><h2>Respostas da ouvidoria</h2>${respostas.map(o=>`<p><b>${E(o.subject)}</b><br>${E(o.response)}</p>`).join('')}</div>`;
+  }else if(aba==='Lançamentos'){
+    h=`<div class="card"><label for="buscaLancamentos">Pesquisar lançamentos</label><input id="buscaLancamentos" placeholder="Nome, compra, loja, categoria ou observação"><div class="table-wrap"><table><tr><th>Quem / o quê</th><th>Valor</th><th>Pago</th><th>Saldo</th><th>Vence</th><th>Situação / ações</th></tr>${L.map(x=>{const pg=x.pago?Number(x.valor):pagoNo(x.id),saldo=Math.max(0,Number(x.valor)-pg),busca=[nome(x.user_id),x.descricao,x.categoria,x.estabelecimento,x.observacao].filter(Boolean).join(' ').toLowerCase();return `<tr data-search="${E(busca)}"><td>${E(nome(x.user_id))} · ${E(x.descricao)}<br><small>${E(x.categoria||'Sem categoria')} · ${E(x.estabelecimento||'')} · ${dh(x.data_compra||x.created_at)}${x.observacao?'<br><small>'+E(x.observacao)+'</small>':''}</small></td><td>${R(x.valor)}</td><td>${R(pg)}</td><td>${R(saldo)}</td><td>${data(x.vence)}</td><td>${x.estornado_em?'Estornado':saldo<=0?'Quitado':x.vence<hoje()?'Vencido':'Em aberto'}${admin()&&!x.estornado_em&&saldo>0?`<div class="row"><button data-a="pagar" data-id="${x.id}">Registrar pagamento</button><button data-a="editar" data-id="${x.id}">Editar</button><button data-a="estornar" data-id="${x.id}">Estornar</button></div>`:''}</td></tr>`}).join('')}</table></div></div>`;
+  }else if(aba==='Familiares'){
+    h=`<div class="grid">${fam.map(p=>`<div class="card" style="border-top:5px solid ${CORES[p.color]||'var(--accent)'}"><h2>${E(p.username)}</h2>Em aberto: <b class="n">${R(aberto(p.id))}</b><small>Limite: ${p.limite==null?'sem limite':R(p.limite)}</small>${p.limite!=null&&aberto(p.id)>=Number(p.limite)?'<p>🚨 Seu limite acabou! Pare de safadar para cima de mim! 😏💳</p>':''}${admin()?`<div class="row"><button data-a="limite" data-id="${p.id}">Ajustar limite</button></div>`:''}</div>`).join('')}</div>`;
+  }else if(aba==='Níveis'){
+    h=`<div class="card"><h2>Ranking da família</h2><p>Os pontos são acumulativos e nunca diminuem. A cada R$ 100 pagos, são concedidos 10 pontos proporcionais.</p>${fam.map(progresso).join('')}</div><div class="card"><h2>Histórico de evolução</h2><table><tr><th>Familiar</th><th>Data</th><th>Evento</th><th>Pontos</th><th>Nível</th></tr>${TH.map(x=>`<tr><td>${E(nome(x.user_id))}</td><td>${dh(x.created_at)}</td><td>${x.event_type==='pagamento'?'Pagamento':'Ajuste manual'}</td><td>+${Number(x.points_delta).toLocaleString('pt-BR',{maximumFractionDigits:2})}</td><td>${E(tierNome(x.new_tier))}</td></tr>`).join('')}</table></div>`;
+    if(admin())h+=`<div class="card"><h2>Configurações dos níveis</h2><p>Teto atual: ${Number(tierSettings.max_points).toLocaleString('pt-BR')} pontos. <button data-a="tetopontos">Alterar teto</button></p><table><tr><th>Nível</th><th>Meta de pontos</th><th>Mensagem</th><th></th></tr>${TC.map(t=>`<tr><td>${E(t.name)}</td><td>${Number(t.min_points)}</td><td>${E(t.message)}</td><td><button data-a="confignivel" data-id="${t.tier_no}">Editar</button></td></tr>`).join('')}</table></div>`;
+  }else if(aba==='Aprovações'&&admin()){
+    const pendentes=P.filter(p=>p.role!=='admin'&&p.approved===false);h=`<div class="card"><h2>Acessos aguardando aprovação</h2>${pendentes.map(p=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0"><div><b>${E(p.username)}</b><br><small>${E(p.color||'Azul')}</small></div><button class="p" data-a="aprovar" data-id="${p.id}">Aprovar acesso</button></div>`).join('')||'<p>Nenhum cadastro pendente.</p>'}</div>`;
+  }else if(aba==='Categorias'){
+    h=`<div class="card"><div class="row"><h2>Categorias</h2><button data-a="novacategoria">+ Nova categoria</button></div><table>${C.map(c=>`<tr><td>${E(c.name)}</td><td>${c.active?'Ativa':'Inativa'}</td><td><button data-a="editarcategoria" data-id="${c.id}">Editar</button><button data-a="excluircategoria" data-id="${c.id}">Excluir</button></td></tr>`).join('')}</table></div>`;
+  }else if(aba==='Ouvidoria'){
+    h=`<div class="card"><h2>Ouvidoria</h2><p>Envie reclamações, sugestões ou relatos. Sua manifestação será visível somente para você e para os administradores.</p><button class="p" data-a="manifestacao">Enviar manifestação</button></div><div class="card"><h2>${admin()?'Manifestações recebidas':'Minhas manifestações'}</h2>${OU.map(o=>`<div class="card"><b>${E(o.subject)}</b><p>${E(o.message)}</p><small>Por ${E(nome(o.user_id))} · ${dh(o.created_at)} · ${E(o.status)}</small>${o.response?`<p><b>Resposta:</b> ${E(o.response)}<br><small>${dh(o.responded_at)}</small></p>`:''}${admin()?`<div class="row"><button data-a="responder" data-id="${o.id}">Responder / atualizar status</button></div>`:''}</div>`).join('')||'<p>Nenhuma manifestação registrada.</p>'}</div>`;
+  }
+  $('view').innerHTML=h;
+}
+function pedir(t,campos){return new Promise(res=>{$('dt').textContent=t;$('df').innerHTML=campos;const d=$('dlg');let done=false;const fim=v=>{if(done)return;done=true;d.close();res(v)};$('ok').onclick=()=>{const els=[...$('df').querySelectorAll('[name]')];if(els.every(e=>e.reportValidity()))fim(Object.fromEntries(els.map(e=>[e.name,e.value])))};$('no').onclick=()=>fim(null);d.oncancel=e=>{e.preventDefault();fim(null)};d.showModal()})}
+async function abrirNovaCompra(){if(!admin())return;try{const v=await pedir('Registrar compra',`<label>Quem fez a compra?</label><select class="full" name="user_id" required>${P.map(i=>`<option value="${i.id}">${E(i.username)}</option>`).join('')}</select>`+campos({}));if(!v)return;const q=await db.from('entries').insert({user_id:v.user_id,descricao:v.descricao.trim(),valor:Number(v.valor),vence:v.vence,data_compra:v.data_compra||hoje(),categoria:v.categoria||null,estabelecimento:v.estabelecimento||null,forma_pagamento:v.forma_pagamento||null,observacao:v.observacao||null,criado_por:eu.id});$('msg').textContent=q.error?'Erro ao salvar: '+q.error.message:'Compra registrada com sucesso.';if(!q.error)await load()}catch(err){$('msg').textContent='Não foi possível abrir o formulário: '+(err?.message||err)}}
+const campos=x=>`<label>O que foi comprado?</label><input class="full" name="descricao" required maxlength="120" placeholder="Ex.: mercado, combustível, farmácia" value="${E(x.descricao||'')}"><label>Valor (R$)</label><input name="valor" type="number" step="0.01" min="0.01" required placeholder="0,00" value="${x.valor||''}"><label>Data da compra</label><input name="data_compra" type="date" value="${x.data_compra||hoje()}"><label>Vencimento</label><input name="vence" type="date" required value="${x.vence||hoje()}"><label>Categoria</label><select name="categoria"><option value="">Sem categoria</option>${C.filter(c=>c.active).map(c=>`<option ${x.categoria===c.name?'selected':''} value="${E(c.name)}">${E(c.name)}</option>`).join('')}</select><label>Loja / estabelecimento</label><input name="estabelecimento" placeholder="Opcional" value="${E(x.estabelecimento||'')}"><label>Forma de pagamento</label><select name="forma_pagamento"><option value="">Não informado</option>${['Crédito','Débito','Pix','Dinheiro','Transferência','Outro'].map(z=>`<option ${x.forma_pagamento===z?'selected':''}>${z}</option>`).join('')}</select><label>Observações</label><textarea class="full" name="observacao" rows="2" maxlength="500" placeholder="Detalhes opcionais">${E(x.observacao||'')}</textarea>`;
+$('view').addEventListener('input',e=>{if(e.target.id==='buscaLancamentos'){const q=e.target.value.trim().toLowerCase();$('view').querySelectorAll('tr[data-search]').forEach(tr=>tr.hidden=!tr.dataset.search.includes(q));}});
+
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-aba],[data-a]');if(!b)return;if(b.dataset.aba){aba=b.dataset.aba;draw();return}const a=b.dataset.a,id=b.dataset.id,x=L.find(i=>String(i.id)===String(id)),p=P.find(i=>String(i.id)===String(id));let v,q;
+ if(a==='editar'&&admin()&&x){v=await pedir('Editar lançamento',campos(x));if(v)q=await db.from('entries').update({descricao:v.descricao.trim(),valor:Number(v.valor),vence:v.vence,data_compra:v.data_compra||hoje(),categoria:v.categoria||null,estabelecimento:v.estabelecimento||null,forma_pagamento:v.forma_pagamento||null,observacao:v.observacao||null}).eq('id',id)}
+ if(a==='pagar'&&admin()&&x){const saldo=Math.max(0,Number(x.valor)-pagoNo(x.id));v=await pedir('Registrar pagamento',`<p>Saldo restante: ${R(saldo)}</p><label>Valor pago</label><input name="amount" type="number" min="0.01" max="${saldo}" step="0.01" required>`);if(v)q=await db.from('entry_payments').insert({entry_id:id,amount:Number(v.amount),recorded_by:eu.id});}
+ if(a==='estornar'&&admin()&&x){v=await pedir('Estornar '+R(x.valor),'<label>Motivo</label><input name="m" required placeholder="Motivo do estorno">');if(v)q=await db.from('entries').update({estornado_em:new Date().toISOString(),estorno_motivo:v.m}).eq('id',id)}
+ if(a==='aprovar'&&admin()&&p){if(confirm('Aprovar o acesso de '+p.username+'?'))q=await db.from('profiles').update({approved:true}).eq('id',id)}
+ if(a==='limite'&&admin()&&p){v=await pedir('Limite (vazio = sem limite)',`<input name="l" type="number" min="0" step="0.01" value="${p.limite??''}">`);if(v)q=await db.from('profiles').update({limite:v.l===''?null:Number(v.l)}).eq('id',id)}
+ if(a==='novacategoria'&&admin()){v=await pedir('Nova categoria','<input name="name" required maxlength="60" placeholder="Nome da categoria">');if(v)q=await db.from('categories').insert({name:v.name.trim(),created_by:eu.id})}
+ if(a==='editarcategoria'&&admin()){const c=C.find(z=>String(z.id)===String(id));if(c){v=await pedir('Editar categoria',`<input name="name" required value="${E(c.name)}"><select name="active"><option value="true" ${c.active?'selected':''}>Ativa</option><option value="false" ${!c.active?'selected':''}>Inativa</option></select>`);if(v)q=await db.from('categories').update({name:v.name.trim(),active:v.active==='true'}).eq('id',id)}}
+ if(a==='excluircategoria'&&admin()){if(confirm('Excluir esta categoria?'))q=await db.from('categories').delete().eq('id',id)}
+ if(a==='nivel'&&admin()){const t=tierUser(id);v=await pedir('Ajustar nível (sem alterar pontos)',`<select name="tier">${TC.map(z=>`<option value="${z.tier_no}" ${Number(z.tier_no)===Number(t.current_tier)?'selected':''}>${E(z.name)}</option>`).join('')}</select>`);if(v)q=await db.from('tier_progress').update({current_tier:Number(v.tier),manual_tier:Number(v.tier),updated_at:new Date().toISOString()}).eq('user_id',id)}
+ if(a==='confignivel'&&admin()){const t=TC.find(z=>String(z.tier_no)===String(id));if(t){v=await pedir('Configurar '+t.name,`<label>Nome</label><input name="name" required value="${E(t.name)}"><label>Pontos mínimos</label><input name="min_points" type="number" min="0" step="0.01" required value="${t.min_points}"><label>Mensagem motivacional</label><input name="message" maxlength="300" value="${E(t.message)}">`);if(v)q=await db.from('tier_config').update({name:v.name,min_points:Number(v.min_points),message:v.message,updated_at:new Date().toISOString(),updated_by:eu.id}).eq('tier_no',id)}}
+ if(a==='tetopontos'&&admin()){v=await pedir('Teto de pontos',`<input name="max" type="number" min="10000" step="1" required value="${tierSettings.max_points}">`);if(v)q=await db.from('tier_settings').update({max_points:Number(v.max),updated_at:new Date().toISOString(),updated_by:eu.id}).eq('id',1)}
+ if(a==='manifestacao'){v=await pedir('Enviar manifestação','<label>Tipo / assunto</label><input name="subject" required maxlength="120" placeholder="Reclamação, sugestão..."> <label>Descrição</label><textarea name="message" required maxlength="5000" rows="5" placeholder="Descreva sua manifestação"></textarea>');if(v)q=await db.from('ouvidoria').insert({user_id:eu.id,subject:v.subject.trim(),message:v.message.trim()})}
+ if(a==='responder'&&admin()){const o=OU.find(z=>String(z.id)===String(id));if(o){v=await pedir('Responder manifestação',`<label>Status</label><select name="status"><option ${o.status==='Recebida'?'selected':''}>Recebida</option><option ${o.status==='Em análise'?'selected':''}>Em análise</option><option ${o.status==='Respondida'?'selected':''}>Respondida</option></select><label>Resposta</label><textarea name="response" rows="5">${E(o.response||'')}</textarea>`);if(v)q=await db.from('ouvidoria').update({status:v.status,response:v.response,responded_at:v.response?new Date().toISOString():null,responded_by:eu.id}).eq('id',id)}}
+ if(q){$('msg').textContent=q.error?'Erro: '+q.error.message:'Salvo com sucesso.';if(!q.error)await load()}
+});
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-theme]');if(b&&eu)aplicarTema(b.dataset.theme);});
+
+$('entrar').onclick=async()=>{
+  const email=$('email').value.trim(),password=$('senha').value;
+  if(!email||!password){$('msg').textContent='Informe e-mail e senha.';return}
+  $('entrar').disabled=true;
+  const {error}=await db.auth.signInWithPassword({email,password});
+  $('entrar').disabled=false;
+  $('msg').textContent=error?'Não foi possível entrar. Confira e-mail e senha. ('+error.message+')':'';
+  if(!error)await load();
+};
+let corSelecionada='Azul';
+function modoAuth(cadastro){
+  $('formEntrar').hidden=cadastro;$('formCadastro').hidden=!cadastro;
+  $('tabEntrar').classList.toggle('active',!cadastro);$('tabCadastro').classList.toggle('active',cadastro);
+  $('msg').textContent='';
+}
+$('tabEntrar').onclick=()=>modoAuth(false);
+$('tabCadastro').onclick=()=>modoAuth(true);
+$('cores').addEventListener('click',e=>{const b=e.target.closest('[data-cor]');if(!b)return;corSelecionada=b.dataset.cor;document.querySelectorAll('.color-choice').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+$('cadastrar').onclick=async()=>{
+  const username=$('novoNome').value.trim(),email=$('novoEmail').value.trim(),password=$('novaSenha').value;
+  if(!username||!email||password.length<6){$('msg').textContent='Preencha nome, e-mail e uma senha com pelo menos 6 caracteres.';return;}
+  $('cadastrar').disabled=true;$('msg').textContent='Enviando solicitação…';
+  const {data,error}=await db.auth.signUp({email,password,options:{data:{username,color:corSelecionada}}});
+  $('cadastrar').disabled=false;
+  if(error){$('msg').textContent='Não foi possível criar o cadastro: '+error.message;return;}
+  $('msg').textContent=data.session?'Cadastro criado. Seu acesso aguarda aprovação de um administrador.':'Cadastro criado. Verifique seu e-mail, se solicitado, e aguarde a aprovação de um administrador.';
+  $('novoNome').value='';$('novoEmail').value='';$('novaSenha').value='';
+};
+$('senha').onkeydown=e=>{if(e.key==='Enter')$('entrar').click()};
+$('sair').onclick=async()=>{await db.auth.signOut();P=[];L=[];eu=null;await load()};
+load();
+</script>
+</body>
+</html>

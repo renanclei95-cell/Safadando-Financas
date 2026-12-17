@@ -5,148 +5,116 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Safadando Finanças</title>
 <style>
-:root{--bg:#f5f6fb;--c:#fff;--t:#1c2040;--m:#6b7090;--p:#5b45d6;--l:#e6e7f2;color-scheme:light}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px system-ui,sans-serif}
-main{max-width:960px;margin:auto;padding:16px}h1{font-size:22px}h2{font-size:16px;margin:0 0 10px}
-.card{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:14px;margin-bottom:12px;overflow-x:auto}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:12px}.grid .card{margin:0}
-b.n{display:block;font-size:24px}small,.m{color:var(--m)}
-button,input,select{font:inherit;border-radius:9px;border:1px solid var(--l);padding:8px 12px;background:var(--c);color:var(--t)}
-button{cursor:pointer}.p{background:var(--p);color:#fff;border:0}
-table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--l)}
-.bar{height:10px;border-radius:5px;background:var(--p);min-width:2px}.bar.g{background:#1fa971}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}nav{margin-bottom:12px}[hidden]{display:none!important}
-#login{max-width:380px}#login input{width:100%;margin:5px 0}#login button{margin-top:8px}
+:root{--bg:#080d1c;--panel:#111a2e;--panel2:#17233c;--ink:#f5f7ff;--muted:#9eabc5;--line:rgba(190,207,255,.13);--violet:#8b7cff;--cyan:#5de1d0;--danger:#ff8b9a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 12%,rgba(87,78,190,.25),transparent 38%),radial-gradient(ellipse at 88% 85%,rgba(38,177,164,.13),transparent 35%),var(--bg);color:var(--ink);font:15px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1240px;margin:auto;padding:28px}h1{font-size:26px;letter-spacing:-.8px}h2{font-size:18px;margin:0 0 12px}p{line-height:1.55}.card{background:linear-gradient(145deg,rgba(23,35,60,.96),rgba(15,24,43,.96));border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:0 18px 55px rgba(0,0,0,.18);overflow-x:auto}.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:14px}.grid .card{margin:0}b.n{display:block;font-size:25px;margin:7px 0}small,.m{color:var(--muted)}button,input,select{font:inherit;border-radius:11px;border:1px solid var(--line);padding:12px 14px;background:#0c1528;color:var(--ink)}input,select{width:100%;margin:6px 0 13px}button{cursor:pointer;transition:.18s ease}button:hover{transform:translateY(-1px);border-color:rgba(139,124,255,.65)}button:disabled{opacity:.55;cursor:wait}.p{background:linear-gradient(110deg,#7668f5,#9b72ee);color:white;border:0;font-weight:700}.wide{width:100%;padding:13px 16px}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}nav{margin-bottom:14px}[hidden]{display:none!important}label{display:block;color:#c5cee2;font-size:13px;font-weight:600;margin-top:4px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:#b9c6df;font-size:12px;text-transform:uppercase;letter-spacing:.06em}.bar{height:10px;border-radius:8px;background:var(--violet);min-width:2px}.bar.g{background:var(--cyan)}#login{max-width:none;background:transparent;border:0;box-shadow:none;padding:0;margin:0}.entry-shell{min-height:calc(100vh - 56px);display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}.brand-side{padding:34px 12px}.brand-mark{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#7768f5,#48cdbf);font-size:25px;font-weight:900;box-shadow:0 12px 35px #5147ad55}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;margin:30px 0 14px}.brand-side h1{font-size:clamp(42px,5.4vw,70px);line-height:1.02;letter-spacing:-3px;max-width:640px;margin:0}.brand-side h1 span{background:linear-gradient(90deg,#a99dff,#67e2d3);background-clip:text;color:transparent}.lead{font-size:17px;color:#aab7d0;max-width:500px;margin:22px 0 32px}.feature-list{display:grid;gap:13px;max-width:490px}.feature{display:flex;gap:12px;align-items:center;color:#d5def0}.feature-icon{width:34px;height:34px;border-radius:11px;background:#ffffff0c;border:1px solid var(--line);display:grid;place-items:center;color:var(--cyan)}.auth-card{max-width:470px;width:100%;justify-self:end;padding:30px;background:linear-gradient(155deg,rgba(26,39,67,.98),rgba(14,23,41,.98));border:1px solid rgba(188,201,255,.18);border-radius:24px;box-shadow:0 25px 80px #0006}.auth-card h2{font-size:25px;letter-spacing:-.6px}.auth-sub{color:var(--muted);margin:-3px 0 23px}.switch{display:flex;background:#0b1426;border:1px solid var(--line);border-radius:12px;padding:4px;margin:20px 0}.switch button{flex:1;border:0;background:transparent;color:var(--muted);padding:10px}.switch button.active{background:#283354;color:#fff;box-shadow:0 2px 8px #0003}.auth-foot{font-size:12px;color:#8492ad;text-align:center;margin-top:17px}.security-note{display:flex;gap:9px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;background:#ffffff06;color:#aab7d0;font-size:12px;margin-top:18px}.color-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:8px 0 15px}.color-choice{height:36px;border-radius:10px;border:2px solid transparent;padding:0}.color-choice[aria-pressed="true"]{outline:2px solid white;outline-offset:2px}.msg{max-width:600px;margin:14px auto;color:#ffd1d7;text-align:center}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.topbrand{display:flex;align-items:center;gap:12px}.topbrand .brand-mark{width:42px;height:42px;border-radius:13px;font-size:18px}.topbrand h1{margin:0;font-size:20px}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);font-size:12px}
+@media(max-width:850px){main{padding:18px}.entry-shell{grid-template-columns:1fr;gap:18px;min-height:auto}.brand-side{padding:22px 4px 0}.brand-side h1{font-size:46px}.lead{font-size:15px;margin:16px 0 20px}.feature-list{display:none}.auth-card{justify-self:center;margin:0 auto 30px}.eyebrow{margin:22px 0 12px}}
+
+.bar{background:linear-gradient(90deg,#8175ff,#5de1d0)}#view .card h2{font-size:18px}#view .grid .card{min-width:0}#view button{font-size:13px;padding:9px 11px}#df{display:block}#df input,#df select{display:block}dialog{max-width:520px;width:calc(100% - 28px);color:var(--ink);background:#111a2e;border:1px solid var(--line)}dialog::backdrop{background:#020617bb}#view table{min-width:680px}#view .pill{white-space:nowrap}
 </style>
 </head>
 <body>
 <main>
-<div class="row" style="justify-content:space-between"><h1>Safadando Finanças</h1><button id="sair" hidden>Sair</button></div>
-<div id="login" class="card">
-<h2>Entrar</h2>
-<label for="email">E-mail cadastrado</label><input id="email" type="email" autocomplete="username" placeholder="seu@email.com" required>
-<label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" placeholder="Sua senha" required>
-<button class="p" id="entrar">Entrar</button>
+<div id="login">
+  <div class="entry-shell">
+    <section class="brand-side">
+      <div class="brand-mark">S</div>
+      <div class="eyebrow">Finanças em família · acesso privado</div>
+      <h1>Dinheiro sob controle.<br><span>Família em sintonia.</span></h1>
+      <p class="lead">Um só lugar para acompanhar compras, pagamentos e limites. Transparência para todos, organização para quem administra.</p>
+      <div class="feature-list">
+        <div class="feature"><span class="feature-icon">↗</span><span>Veja o que está em aberto e o que já foi pago.</span></div>
+        <div class="feature"><span class="feature-icon">◎</span><span>Acompanhe os gastos por familiar e categoria.</span></div>
+        <div class="feature"><span class="feature-icon">⌁</span><span>Receba alertas antes de ultrapassar os limites.</span></div>
+      </div>
+    </section>
+    <section class="auth-card">
+      <div class="pill">ÁREA EXCLUSIVA DA FAMÍLIA</div>
+      <div class="switch"><button id="tabEntrar" class="active" type="button">Entrar</button><button id="tabCadastro" type="button">Criar acesso</button></div>
+      <section id="formEntrar">
+        <h2>Bem-vindo de volta.</h2><p class="auth-sub">Entre para acessar seu painel financeiro.</p>
+        <label for="email">E-mail</label><input id="email" type="email" autocomplete="username" placeholder="voce@email.com" required>
+        <label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+        <button class="p wide" id="entrar">Acessar minha conta <span aria-hidden="true">→</span></button>
+      </section>
+      <section id="formCadastro" hidden>
+        <h2>Seu acesso começa aqui.</h2><p class="auth-sub">Crie seu cadastro. Um administrador libera sua entrada.</p>
+        <label for="novoNome">Como devemos chamar você?</label><input id="novoNome" maxlength="40" placeholder="Seu nome" autocomplete="name" required>
+        <label for="novoEmail">E-mail</label><input id="novoEmail" type="email" placeholder="voce@email.com" autocomplete="email" required>
+        <label for="novaSenha">Crie uma senha (mínimo 6 caracteres)</label><input id="novaSenha" type="password" minlength="6" placeholder="Crie uma senha" autocomplete="new-password" required>
+        <label>Escolha sua cor de identificação</label><div class="color-grid" id="cores"><button class="color-choice" type="button" data-cor="Azul" style="background:#4387f5" aria-label="Azul" aria-pressed="true"></button><button class="color-choice" type="button" data-cor="Verde" style="background:#24ad83" aria-label="Verde" aria-pressed="false"></button><button class="color-choice" type="button" data-cor="Roxo" style="background:#9277f5" aria-label="Roxo" aria-pressed="false"></button><button class="color-choice" type="button" data-cor="Laranja" style="background:#f39a4a" aria-label="Laranja" aria-pressed="false"></button><button class="color-choice" type="button" data-cor="Rosa" style="background:#ec75b3" aria-label="Rosa" aria-pressed="false"></button><button class="color-choice" type="button" data-cor="Marrom" style="background:#a77954" aria-label="Marrom" aria-pressed="false"></button></div>
+        <button class="p wide" id="cadastrar">Solicitar meu acesso →</button>
+        <div class="security-note"><span>✦</span><span>Seu cadastro ficará pendente até a aprovação de um dos administradores. Seus dados não ficam visíveis para outros familiares antes da liberação.</span></div>
+      </section>
+      <p class="auth-foot">Acesso protegido por autenticação · Safadando Finanças</p>
+    </section>
+  </div>
 </div>
-<div id="app" hidden><nav class="row" id="nav"></nav><p class="m" id="dica"></p><div id="view"></div></div>
-<p id="msg" role="status"></p>
+<div id="app" hidden><div class="topbar"><div class="topbrand"><div class="brand-mark">S</div><h1>Safadando Finanças</h1></div><div class="row"><span class="pill" id="usuarioAtual"></span><button id="sair">Sair</button></div></div><nav class="row" id="nav"></nav><p class="m" id="dica"></p><div id="view"></div></div>
+<p id="msg" class="msg" role="status" aria-live="polite"></p>
 <dialog id="dlg" class="card"><h2 id="dt"></h2><div id="df" class="row"></div><div class="row" style="margin-top:12px"><button class="p" id="ok">Confirmar</button><button id="no">Cancelar</button></div></dialog>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const db=supabase.createClient(
-  'https://pjyvvzvjknerbbwzpurf.supabase.co',
-  'sb_publishable_ESLDOpATB3BGxE_dgAkygQ_O1jDL0HS'
-);
-const $=id=>document.getElementById(id);
-const R=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const CORES={Azul:'#3b82f6',Verde:'#22a06b',Roxo:'#8b5cf6',Laranja:'#f97316',Rosa:'#ec4899',Marrom:'#92602f'};
-let P=[],L=[],eu=null,aba='Visão geral';
-
-const admin=()=>eu?.role==='admin';
-const vivos=()=>L.filter(x=>!x.estornado_em);
-const nome=id=>P.find(p=>p.id===id)?.username||'Usuário';
+const db=supabase.createClient('https://pjyvvzvjknerbbwzpurf.supabase.co','sb_publishable_ESLDOpATB3BGxE_dgAkygQ_O1jDL0HS');
+const $=id=>document.getElementById(id), R=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}), E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CORES={Azul:'#4387f5',Verde:'#24ad83',Roxo:'#9277f5',Laranja:'#f39a4a',Rosa:'#ec75b3',Marrom:'#a77954'};
+let P=[],L=[],eu=null,aba='Visão geral',filtro='todos',corSelecionada='Azul';
+const admin=()=>eu?.role==='admin', vivos=()=>L.filter(x=>!x.estornado_em), hoje=()=>new Date().toLocaleDateString('sv'), nome=id=>P.find(p=>p.id===id)?.username||'Familiar';
 const aberto=id=>vivos().filter(x=>!x.pago&&(!id||x.user_id===id)).reduce((a,x)=>a+Number(x.valor),0);
-const hoje=()=>new Date().toLocaleDateString('sv');
 const data=d=>d?new Date(d.length===10?d+'T12:00':d).toLocaleDateString('pt-BR'):'—';
 const dh=d=>d?new Date(d).toLocaleString('pt-BR'):'—';
-
-async function load(){
-  $('msg').textContent='';
-  const {data:{user},error:authError}=await db.auth.getUser();
-  if(authError){$('msg').textContent=authError.message;return}
-  if(!user){$('login').hidden=false;$('app').hidden=true;$('sair').hidden=true;return}
-  const [a,b]=await Promise.all([
-    db.from('profiles').select('*'),
-    db.from('entries').select('*').order('created_at',{ascending:false})
-  ]);
-  if(a.error||b.error){$('msg').textContent='Erro ao carregar dados: '+(a.error||b.error).message;return}
-  P=a.data||[];L=b.data||[];eu=P.find(p=>p.id===user.id)||null;
-  if(!eu){
-    $('login').hidden=true;$('app').hidden=true;$('sair').hidden=false;
-    $('msg').textContent='Seu acesso foi autenticado, mas seu perfil ainda não foi cadastrado. Peça a um administrador para criar seu perfil.';
-    return;
-  }
-  $('login').hidden=true;$('app').hidden=false;$('sair').hidden=false;
-  draw();
+const categorias=()=>{try{return JSON.parse(localStorage.getItem('sf_categorias')||'["Mercado","Alimentação","Transporte","Casa","Lazer","Saúde","Outros"]')}catch{return ['Mercado','Alimentação','Transporte','Casa','Lazer','Saúde','Outros']}};
+const salvarCats=a=>localStorage.setItem('sf_categorias',JSON.stringify([...new Set(a.map(x=>x.trim()).filter(Boolean))]));
+function aviso(t,erro=false){$('msg').textContent=t;$('msg').style.color=erro?'#ff9eaa':'#8de6d7'}
+function modoAuth(cadastro){$('formEntrar').hidden=cadastro;$('formCadastro').hidden=!cadastro;$('tabEntrar').classList.toggle('active',!cadastro);$('tabCadastro').classList.toggle('active',cadastro);$('msg').textContent=''}
+$('tabEntrar').onclick=()=>modoAuth(false);$('tabCadastro').onclick=()=>modoAuth(true);
+$('cores').addEventListener('click',e=>{const b=e.target.closest('[data-cor]');if(!b)return;corSelecionada=b.dataset.cor;document.querySelectorAll('.color-choice').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+$('cadastrar').onclick=async()=>{const username=$('novoNome').value.trim(),email=$('novoEmail').value.trim(),password=$('novaSenha').value;if(!username||!email||password.length<6)return aviso('Preencha nome, e-mail e senha com pelo menos 6 caracteres.',true);$('cadastrar').disabled=true;const {data,error}=await db.auth.signUp({email,password,options:{data:{username,color:corSelecionada}}});$('cadastrar').disabled=false;if(error)return aviso('Erro no cadastro: '+error.message,true);aviso(data.session?'Cadastro enviado. Aguarde a aprovação do administrador.':'Cadastro criado. Verifique seu e-mail, se solicitado, e aguarde a aprovação.');$('novoNome').value=$('novoEmail').value=$('novaSenha').value=''};
+async function load(){const {data:{user},error:ae}=await db.auth.getUser();if(ae)return aviso(ae.message,true);if(!user){$('login').hidden=false;$('app').hidden=true;return}const [a,b]=await Promise.all([db.from('profiles').select('*'),db.from('entries').select('*').order('created_at',{ascending:false})]);if(a.error||b.error)return aviso('Erro ao carregar: '+(a.error||b.error).message,true);P=a.data||[];L=b.data||[];eu=P.find(p=>p.id===user.id);if(!eu){await db.auth.signOut();$('login').hidden=false;return aviso('Perfil não localizado. Peça ao administrador para verificar seu cadastro.',true)}if(eu.role!=='admin'&&eu.approved===false){await db.auth.signOut();$('login').hidden=false;modoAuth(false);return aviso('Cadastro recebido. Seu acesso aguarda aprovação.',false)}$('login').hidden=true;$('app').hidden=false;$('usuarioAtual').textContent=(eu.username||'Conta')+(admin()?' · Administrador':'');draw()}
+const card=(t,v,s='',cls='')=>`<div class="card"><small>${t}</small><b class="n">${v}</b><small>${s}</small></div>`;
+const btn=(a,id,label,cl='')=>`<button data-a="${a}" data-id="${id||''}" class="${cl}">${label}</button>`;
+function draw(){const abas=admin()?['Visão geral','Lançamentos','Familiares','Categorias','Aprovações']:['Visão geral','Meus lançamentos'];$('nav').innerHTML=abas.map(n=>`<button data-aba="${n}" class="${aba===n?'p':''}">${n}</button>`).join('')+(admin()?'<button class="p" data-a="novo">＋ Nova compra</button>':'');let h='',rows=vivos(),meus=admin()?rows:rows.filter(x=>x.user_id===eu.id),pendentes=P.filter(p=>p.role!=='admin'&&p.approved===false);const venc=meus.filter(x=>!x.pago&&x.vence&&x.vence<hoje()),mes=hoje().slice(0,7),mesRows=meus.filter(x=>(x.created_at||'').slice(0,7)===mes),pagoMes=meus.filter(x=>x.pago&&(x.pago_em||'').slice(0,7)===mes).reduce((a,x)=>a+Number(x.valor),0),soma=arr=>arr.reduce((a,x)=>a+Number(x.valor),0);
+$('dica').textContent=({ 'Visão geral':'Visão consolidada das compras, pagamentos e limites.','Lançamentos':'Histórico completo de movimentações.','Meus lançamentos':'Acompanhe suas compras e pagamentos.','Familiares':'Gestão de pessoas, saldos e limites.','Categorias':'Personalize as categorias usadas nos lançamentos.','Aprovações':'Libere ou recuse solicitações de acesso.'})[aba]||'';
+if(aba==='Visão geral'){
+const total=admin()?aberto():aberto(eu.id),limite=admin()?null:eu.limite,percent=limite?Math.min(100,total/limite*100):0;
+h=`<div class="grid">${card('Total em aberto',R(total),'Pendências atuais')}${card('Compras neste mês',R(soma(mesRows)),'Lançamentos registrados')}${card('Pagamentos neste mês',R(pagoMes),'Valores quitados')}${card('Vencidos',R(soma(venc)),`${venc.length} lançamento(s)`)}</div>`;
+if(!admin()&&limite!==null&&limite!==undefined)h+=`<div class="card"><div class="row" style="justify-content:space-between"><h2>Meu limite</h2><b>${R(total)} / ${R(limite)}</b></div><div class="bar" style="height:12px;width:${percent}%;background:${percent>=100?'#ff7185':percent>=50?'#f3b85b':'#5de1d0'}"></div><p class="m">${percent>=100?'Limite atingido. Novas compras bloqueadas.':percent>=50?'Atenção: você já utilizou boa parte do limite.':'Você está dentro do limite.'}</p></div>`;
+if(admin()){
+const fam=P.filter(p=>p.role!=='admin');h+=`<div class="card"><div class="row" style="justify-content:space-between"><h2>Resumo por familiar</h2><span class="pill">${fam.length} participantes</span></div><div style="overflow:auto"><table><thead><tr><th>Familiar</th><th>Em aberto</th><th>Status</th><th>Limite</th></tr></thead><tbody>${fam.map(p=>{let v=aberto(p.id),st=p.blocked||v>=1000?'Bloqueado':v>=500?'Atenção':'Regular';return `<tr><td><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${CORES[p.color]||'#8b7cff'}"></span> ${E(p.username)}</td><td><b>${R(v)}</b></td><td>${st==='Bloqueado'?'<span class="pill" style="color:#ff9eaa">Bloqueado</span>':st==='Atenção'?'<span class="pill" style="color:#f3c16b">Atenção</span>':'<span class="pill">Regular</span>'}</td><td>${p.limite==null?'—':R(p.limite)}</td></tr>`}).join('')}</tbody></table></div></div>`;
+const alertas=fam.filter(p=>aberto(p.id)>=500||p.blocked);h+=`<div class="card"><h2>Central de alertas</h2>${alertas.length?alertas.map(p=>`<p>${p.blocked?'⛔':'⚠'} <b>${E(p.username)}</b> — ${R(aberto(p.id))} em aberto ${aberto(p.id)>=1000?'· limite crítico atingido': '· alerta a partir de R$ 500'}</p>`).join(''):'<p class="m">Nenhum familiar atingiu o nível de alerta de R$ 500.</p>'}</div>`;
+if(pendentes.length)h+=`<div class="card"><h2>Cadastros aguardando aprovação (${pendentes.length})</h2><p>Existem solicitações novas. Acesse Aprovações para liberar.</p><button data-aba="Aprovações" class="p">Revisar solicitações</button></div>`;
 }
-const card=(t,v,s='')=>`<div class="card">${t}<b class="n">${v}</b><small>${s}</small></div>`;
-const barra=(r,v,max,c='')=>`<tr><td>${E(r)}</td><td style="width:60%"><div class="bar ${c}" style="width:${Math.max(0,Math.min(100,v/max*100))}%"></div></td><td>${R(v)}</td></tr>`;
-
-function draw(){
-  const abas=admin()?['Visão geral','Lançamentos','Familiares']:['Visão geral','Lançamentos'];
-  $('nav').innerHTML=abas.map(n=>`<button class="${n===aba?'p':''}" data-aba="${n}">${n}</button>`).join('')+(admin()?'<button data-a="novo">+ Nova compra</button>':'');
-  $('dica').textContent={'Visão geral':'Acompanhe o que está em aberto, vencido e pago.','Lançamentos':admin()?'Gerencie compras e pagamentos.':'Aqui estão suas compras e pagamentos.','Familiares':'Defina limites e bloqueie novas compras.'}[aba];
-  const mes=hoje().slice(0,7),m=d=>d?new Date(d).toLocaleDateString('sv').slice(0,7):'';
-  const soma=f=>vivos().filter(f).reduce((a,x)=>a+Number(x.valor),0);
-  const venc=vivos().filter(x=>!x.pago&&x.vence<hoje());
-  const fam=P.filter(p=>p.role!=='admin');
-  let h='';
-  if(aba==='Visão geral'){
-    const meses=[...Array(6)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);return d.toLocaleDateString('sv').slice(0,7)});
-    const s=meses.map(k=>[k.slice(5)+'/'+k.slice(2,4),soma(x=>m(x.created_at)===k),soma(x=>x.pago&&m(x.pago_em)===k)]);
-    const max=Math.max(1,...s.flatMap(x=>[x[1],x[2]]));
-    h=`<div class="grid">${card('Em aberto',R(aberto()))}${card('Vencido',R(venc.reduce((a,x)=>a+Number(x.valor),0)),venc.length+' lançamento(s)')}${card('Compras no mês',R(soma(x=>m(x.created_at)===mes)))}${card('Pago no mês',R(soma(x=>x.pago&&m(x.pago_em)===mes)))}</div>
-    <div class="card"><h2>6 meses: compras (roxo) e pagamentos (verde)</h2><table>${s.map(x=>barra(x[0]+' compras',x[1],max)+barra(x[0]+' pagos',x[2],max,'g')).join('')}</table></div>`;
-    if(admin()){const mx=Math.max(1,...fam.map(p=>aberto(p.id)));h+=`<div class="card"><h2>Pendência por familiar</h2><table>${fam.map(p=>barra(p.username,aberto(p.id),mx)).join('')}</table></div>`}
-    const al=fam.filter(p=>p.blocked||(p.limite!=null&&aberto(p.id)>=p.limite*.8));
-    h+=`<div class="card"><h2>Alertas</h2>${al.map(p=>`<p>${p.blocked?'Bloqueado':'Alerta de limite'} — ${E(p.username)}</p>`).join('')}${venc.map(x=>`<p>Vencido — ${E(nome(x.user_id))}: ${E(x.descricao)} (${data(x.vence)})</p>`).join('')||(!al.length?'Tudo em dia.':'')}</div>`;
-  }else if(aba==='Lançamentos'){
-    h=`<div class="card"><table><tr><th>Quem / o quê</th><th>Valor</th><th>Vence</th><th>Situação</th><th></th></tr>${L.map(x=>`<tr><td>${E(nome(x.user_id))} · ${E(x.descricao)}<br><small>Lançado ${dh(x.created_at)}</small></td><td>${R(x.valor)}</td><td>${data(x.vence)}</td><td>${x.estornado_em?'Estornado':x.pago?'Pago<br><small>'+dh(x.pago_em)+'</small>':x.vence<hoje()?'Vencido':'Em aberto'}</td><td>${admin()&&!x.estornado_em?`<div class="row"><button data-a="pago" data-id="${x.id}">${x.pago?'Desfazer pagamento':'Pagar'}</button><button data-a="editar" data-id="${x.id}">Editar</button><button data-a="estornar" data-id="${x.id}">Estornar</button></div>`:''}</td></tr>`).join('')}</table></div>`;
-  }else{
-    h=`<div class="grid">${fam.map(p=>`<div class="card" style="border-top:5px solid ${CORES[p.color]||'var(--p)'}"><h2>${E(p.username)}</h2>Em aberto: <b class="n">${R(aberto(p.id))}</b><small>Limite: ${p.limite==null?'sem limite':R(p.limite)}</small><div class="row"><button data-a="limite" data-id="${p.id}">Limite</button><button data-a="bloq" data-id="${p.id}">${p.blocked?'Desbloquear':'Bloquear'}</button></div></div>`).join('')}</div>`;
-  }
-  $('view').innerHTML=h;
+h+=`<div class="card"><h2>Movimentações recentes</h2>${tableRows(meus.slice(0,6),admin())}</div>`;
+}else if(aba==='Lançamentos'||aba==='Meus lançamentos'){
+h=`<div class="card"><div class="row" style="justify-content:space-between"><h2>${admin()?'Todos os lançamentos':'Meus lançamentos'}</h2><span class="pill">${meus.length} registros</span></div>${admin()?`<label>Filtrar familiar</label><select id="filtroPessoa"><option value="todos">Todos</option>${P.filter(p=>p.role!=='admin').map(p=>`<option value="${p.id}">${E(p.username)}</option>`).join('')}</select>`:''}<div id="tabelaLancamentos">${tableRows(meus,admin())}</div></div>`;
+}else if(aba==='Familiares'){
+const fam=P.filter(p=>p.role!=='admin');h=`<div class="grid">${fam.map(p=>{let v=aberto(p.id),crit=p.blocked||v>=1000;return `<div class="card" style="border-top:3px solid ${CORES[p.color]||'#8b7cff'}"><div class="row" style="justify-content:space-between"><h2>${E(p.username)}</h2><span class="pill">${p.approved===false?'Pendente':crit?'Bloqueado':'Ativo'}</span></div><small>Saldo em aberto</small><b class="n">${R(v)}</b><p class="m">${v>=1000?'Limite crítico alcançado':v>=500?'Alerta: acima de R$ 500':'Dentro da faixa normal'}</p><small>Limite definido: ${p.limite==null?'Não definido':R(p.limite)}</small><div class="row" style="margin-top:14px">${btn('limite',p.id,'Definir limite')}${btn('bloq',p.id,p.blocked?'Desbloquear':'Bloquear')}</div></div>`}).join('')}</div>`;
+}else if(aba==='Categorias'){
+const cats=categorias();h=`<div class="card"><h2>Gerenciar categorias</h2><p class="m">Crie nomes claros para classificar as compras da família.</p><div class="row"><input id="novaCategoria" placeholder="Nome da nova categoria" style="flex:1;min-width:190px"><button class="p" data-a="addcat">Adicionar categoria</button></div><div class="grid" style="margin-top:12px">${cats.map((c,i)=>`<div class="card"><b>${E(c)}</b><div class="row" style="margin-top:12px">${btn('renamecat',i,'Renomear')}${btn('delcat',i,'Excluir')}</div></div>`).join('')}</div><p class="m">As categorias ficam salvas neste navegador. O nome escolhido é gravado em cada lançamento.</p></div>`;
+}else if(aba==='Aprovações'){
+h=`<div class="card"><h2>Solicitações de acesso</h2>${pendentes.length?`<table><thead><tr><th>Nome</th><th>Cor</th><th>Ação</th></tr></thead><tbody>${pendentes.map(p=>`<tr><td>${E(p.username)}</td><td>${E(p.color||'—')}</td><td>${btn('aprovar',p.id,'Aprovar','p')} ${btn('recusar',p.id,'Recusar')}</td></tr>`).join('')}</tbody></table>`:'<p class="m">Não há solicitações pendentes.</p>'}</div>`;
 }
-
-function pedir(t,campos){
-  return new Promise(res=>{
-    $('dt').textContent=t;$('df').innerHTML=campos;
-    const d=$('dlg');let finalizado=false;
-    const fim=v=>{if(finalizado)return;finalizado=true;d.close();res(v)};
-    $('ok').onclick=()=>{const els=[...$('df').querySelectorAll('[name]')];if(els.every(e=>e.reportValidity()))fim(Object.fromEntries(els.map(e=>[e.name,e.value])))};
-    $('no').onclick=()=>fim(null);d.oncancel=e=>{e.preventDefault();fim(null)};d.showModal();
-  });
+$('view').innerHTML=h;
 }
-const campos=x=>`<input name="descricao" required maxlength="120" placeholder="Descrição" value="${E(x.descricao||'')}"><input name="valor" type="number" step="0.01" min="0.01" required placeholder="Valor" value="${x.valor||''}"><input name="vence" type="date" required value="${x.vence||hoje()}">`;
-
-document.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-aba],[data-a]');if(!b)return;
-  if(b.dataset.aba){aba=b.dataset.aba;draw();return}
-  if(!admin())return;
-  const a=b.dataset.a,id=b.dataset.id,x=L.find(i=>i.id===id),p=P.find(i=>i.id===id);
-  let q,v;
-  if(a==='novo'){
-    v=await pedir('Nova compra',`<select name="user_id" required>${P.filter(i=>i.role!=='admin').map(i=>`<option value="${i.id}">${E(i.username)}</option>`).join('')}</select>`+campos({}));
-    if(v)q=db.from('entries').insert({...v,criado_por:eu.id});
-  }
-  if(a==='editar'&&x){v=await pedir('Corrigir lançamento',campos(x));if(v)q=db.from('entries').update({descricao:v.descricao,valor:Number(v.valor),vence:v.vence}).eq('id',id)}
-  if(a==='pago'&&x){
-    v=await pedir(x.pago?'Desfazer pagamento?':'Confirmar pagamento de '+R(x.valor)+'?','');
-    if(v)q=db.from('entries').update({pago:!x.pago,pago_em:x.pago?null:new Date().toISOString()}).eq('id',id);
-  }
-  if(a==='estornar'&&x){v=await pedir('Estornar '+R(x.valor),'<input name="m" required placeholder="Motivo">');if(v)q=db.from('entries').update({estornado_em:new Date().toISOString(),estorno_motivo:v.m}).eq('id',id)}
-  if(a==='limite'&&p){v=await pedir('Limite (vazio = sem limite)',`<input name="l" type="number" min="0" step="0.01" value="${p.limite??''}">`);if(v)q=db.from('profiles').update({limite:v.l===''?null:Number(v.l)}).eq('id',id)}
-  if(a==='bloq'&&p){v=await pedir((p.blocked?'Desbloquear ':'Bloquear ')+p.username+'?','');if(v)q=db.from('profiles').update({blocked:!p.blocked}).eq('id',id)}
-  if(!q)return;
-  const {error}=await q;
-  $('msg').textContent=error?'Erro: '+error.message:'Salvo com sucesso.';
-  if(!error)await load();
+function tableRows(arr,acoes){if(!arr.length)return '<p class="m">Nenhum lançamento encontrado.</p>';return `<div style="overflow:auto"><table><thead><tr><th>Familiar</th><th>Descrição</th><th>Categoria</th><th>Valor</th><th>Vencimento</th><th>Status</th>${acoes?'<th>Ações</th>':''}</tr></thead><tbody>${arr.map(x=>`<tr><td>${E(nome(x.user_id))}</td><td>${E(x.descricao)}</td><td>${E(x.categoria||'Outros')}</td><td><b>${R(x.valor)}</b></td><td>${data(x.vence)}</td><td>${x.estornado_em?'Estornado':x.pago?'Pago':x.vence<hoje()?'Vencido':'Em aberto'}</td>${acoes?`<td><div class="row">${btn('pago',x.id,x.pago?'Desfazer pagamento':'Registrar pagamento')}${btn('editar',x.id,'Editar')}${btn('estornar',x.id,'Estornar')}</div></td>`:''}</tr>`).join('')}</tbody></table></div>`}
+function pedir(t,html){return new Promise(resolve=>{$('dt').textContent=t;$('df').innerHTML=html;const d=$('dlg');let done=false;const end=v=>{if(done)return;done=true;d.close();resolve(v)};$('ok').onclick=()=>{let els=[...$('df').querySelectorAll('[name]')];if(els.every(e=>e.reportValidity()))end(Object.fromEntries(els.map(e=>[e.name,e.value])))};$('no').onclick=()=>end(null);d.oncancel=e=>{e.preventDefault();end(null)};d.showModal()})}
+const formCompra=x=>`<label>Familiar</label><select name="user_id" required>${P.filter(p=>p.role!=='admin'&&p.approved!==false).map(p=>`<option value="${p.id}" ${x.user_id===p.id?'selected':''}>${E(p.username)}</option>`).join('')}</select><label>Descrição da compra</label><input name="descricao" required maxlength="120" value="${E(x.descricao||'')}" placeholder="Ex.: compra no mercado"><label>Categoria</label><select name="categoria">${categorias().map(c=>`<option ${x.categoria===c?'selected':''}>${E(c)}</option>`).join('')}</select><label>Valor (R$)</label><input name="valor" type="number" min="0.01" step="0.01" required value="${x.valor||''}" placeholder="0,00"><label>Vencimento</label><input name="vence" type="date" required value="${x.vence||hoje()}">`;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-aba],[data-a]');if(!b)return;if(b.dataset.aba){aba=b.dataset.aba;draw();return}if(!admin())return;const a=b.dataset.a,id=b.dataset.id,x=L.find(z=>z.id===id),p=P.find(z=>z.id===id);let v,q,error;
+if(a==='novo'){v=await pedir('Registrar nova compra',formCompra({}));if(v){let saldo=aberto(v.user_id),valor=Number(v.valor);if(saldo+valor>=1000){aviso('Compra não registrada: esse familiar atingiria R$ 1.000 em aberto. Bloqueie ou revise o saldo antes de continuar.',true);return}q=await db.from('entries').insert({...v,valor,criado_por:eu.id});}}
+if(a==='editar'&&x){v=await pedir('Editar lançamento',formCompra(x));if(v)q=await db.from('entries').update({...v,valor:Number(v.valor)}).eq('id',id)}
+if(a==='pago'&&x){v=await pedir(x.pago?'Desfazer pagamento?':'Confirmar pagamento?',`<p>Valor: <b>${R(x.valor)}</b></p><p>${E(x.descricao)}</p>`);if(v)q=await db.from('entries').update({pago:!x.pago,pago_em:x.pago?null:new Date().toISOString()}).eq('id',id)}
+if(a==='estornar'&&x){v=await pedir('Estornar lançamento','<label>Motivo</label><input name="motivo" required placeholder="Informe o motivo">');if(v)q=await db.from('entries').update({estornado_em:new Date().toISOString(),estorno_motivo:v.motivo}).eq('id',id)}
+if(a==='limite'&&p){v=await pedir('Definir limite de '+E(p.username),`<label>Limite em reais (deixe vazio para sem limite)</label><input name="limite" type="number" min="0" step="0.01" value="${p.limite??''}">`);if(v)q=await db.from('profiles').update({limite:v.limite===''?null:Number(v.limite)}).eq('id',id)}
+if(a==='bloq'&&p){v=await pedir((p.blocked?'Desbloquear ':'Bloquear ')+E(p.username)+'?',`<p>Saldo em aberto: <b>${R(aberto(p.id))}</b></p>`);if(v)q=await db.from('profiles').update({blocked:!p.blocked}).eq('id',id)}
+if(a==='aprovar'&&p){v=await pedir('Aprovar cadastro de '+E(p.username)+'?','<p>O familiar poderá acessar o aplicativo após a aprovação.</p>');if(v)q=await db.from('profiles').update({approved:true}).eq('id',id)}
+if(a==='recusar'&&p){v=await pedir('Recusar cadastro?',`<p>O perfil de ${E(p.username)} será removido da lista de solicitações.</p>`);if(v)q=await db.from('profiles').delete().eq('id',id)}
+if(a==='addcat'){let c=$('novaCategoria')?.value?.trim();if(c){salvarCats([...categorias(),c]);draw();return aviso('Categoria adicionada.')}}
+if(a==='renamecat'){let old=categorias()[Number(id)];v=await pedir('Renomear categoria',`<label>Novo nome</label><input name="nome" required maxlength="40" value="${E(old)}">`);if(v){let cs=categorias();cs[Number(id)]=v.nome;salvarCats(cs);draw();return aviso('Categoria renomeada.')}}
+if(a==='delcat'){let cs=categorias();cs.splice(Number(id),1);salvarCats(cs);draw();return aviso('Categoria removida da lista. Os lançamentos antigos permanecem.');}
+if(!q)return;error=q.error;if(error)aviso('Erro ao salvar: '+error.message,true);else{aviso('Alteração salva.');await load()}
 });
-
-$('entrar').onclick=async()=>{
-  const email=$('email').value.trim(),password=$('senha').value;
-  if(!email||!password){$('msg').textContent='Informe e-mail e senha.';return}
-  $('entrar').disabled=true;
-  const {error}=await db.auth.signInWithPassword({email,password});
-  $('entrar').disabled=false;
-  $('msg').textContent=error?'Não foi possível entrar. Confira e-mail e senha. ('+error.message+')':'';
-  if(!error)await load();
-};
-$('senha').onkeydown=e=>{if(e.key==='Enter')$('entrar').click()};
-$('sair').onclick=async()=>{await db.auth.signOut();P=[];L=[];eu=null;await load()};
+$('entrar').onclick=async()=>{const email=$('email').value.trim(),password=$('senha').value;if(!email||!password)return aviso('Informe e-mail e senha.',true);$('entrar').disabled=true;const {error}=await db.auth.signInWithPassword({email,password});$('entrar').disabled=false;if(error)aviso('Não foi possível entrar: '+error.message,true);else await load()};$('senha').onkeydown=e=>{if(e.key==='Enter')$('entrar').click()};$('sair').onclick=async()=>{await db.auth.signOut();P=[];L=[];eu=null;await load()};
 load();
 </script>
-</body>
-</html>
+</body></html>

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<meta name="theme-color" content="#4387f5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Safadando"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234387f5'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Safadando Finanças</title>
@@ -34,6 +35,7 @@ main{max-width:1240px;margin:auto;padding:28px}h1{font-size:26px;letter-spacing:
         <label for="email">E-mail</label><input id="email" type="email" autocomplete="username" placeholder="voce@email.com" required>
         <label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" placeholder="Sua senha" required>
         <button class="p wide" id="entrar">Acessar minha conta <span aria-hidden="true">→</span></button>
+        <p style="text-align:center;margin:12px 0 0"><button type="button" id="esqueci" style="background:none;border:0;text-decoration:underline;cursor:pointer;color:inherit">Esqueci minha senha</button></p>
       </section>
       <section id="formCadastro" hidden>
         <h2>Seu acesso começa aqui.</h2><p class="auth-sub">Crie seu cadastro. Um administrador libera sua entrada.</p>
@@ -48,7 +50,7 @@ main{max-width:1240px;margin:auto;padding:28px}h1{font-size:26px;letter-spacing:
     </section>
   </div>
 </div>
-<div id="app" hidden><div class="topbar"><div class="topbrand"><div class="brand-mark">S</div><h1>Safadando Finanças</h1></div><div class="row"><span class="pill" id="usuarioAtual"></span><div class="theme-picker" aria-label="Escolher cor do aplicativo"><span>Cor do app</span><button class="theme-dot" type="button" data-theme="Azul" style="background:#3b82f6" aria-label="Azul" title="Azul"></button><button class="theme-dot" type="button" data-theme="Rosa" style="background:#ec4899" aria-label="Rosa" title="Rosa"></button><button class="theme-dot" type="button" data-theme="Amarelo" style="background:#facc15" aria-label="Amarelo" title="Amarelo"></button><button class="theme-dot" type="button" data-theme="Verde" style="background:#22c55e" aria-label="Verde" title="Verde"></button></div><button id="sair">Sair</button></div></div><nav class="row" id="nav"></nav><p class="m" id="dica"></p><div id="view"></div></div>
+<div id="app" hidden><div class="topbar"><div class="topbrand"><div class="brand-mark">S</div><h1>Safadando Finanças</h1></div><div class="row"><span class="pill" id="usuarioAtual"></span><button type="button" id="trocarSenha" title="Trocar senha">🔑 Senha</button><div class="theme-picker" aria-label="Escolher cor do aplicativo"><span>Cor do app</span><button class="theme-dot" type="button" data-theme="Azul" style="background:#3b82f6" aria-label="Azul" title="Azul"></button><button class="theme-dot" type="button" data-theme="Rosa" style="background:#ec4899" aria-label="Rosa" title="Rosa"></button><button class="theme-dot" type="button" data-theme="Amarelo" style="background:#facc15" aria-label="Amarelo" title="Amarelo"></button><button class="theme-dot" type="button" data-theme="Verde" style="background:#22c55e" aria-label="Verde" title="Verde"></button></div><button id="sair">Sair</button></div></div><nav class="row" id="nav"></nav><p class="m" id="dica"></p><div id="view"></div></div>
 <p id="msg" class="msg" role="status" aria-live="polite"></p>
 <dialog id="dlg" class="card"><h2 id="dt"></h2><div id="df" class="row"></div><div class="row" style="margin-top:12px"><button class="p" id="ok">Confirmar</button><button id="no">Cancelar</button></div></dialog>
 </main>
@@ -89,6 +91,7 @@ const pagoNo=id=>EP.filter(p=>String(p.entry_id)===String(id)).reduce((a,p)=>a+N
 const saldoNo=x=>x.pago?0:Math.max(0,Number(x.valor)-pagoNo(x.id));
 const aberto=id=>vivos().filter(x=>!id||x.user_id===id).reduce((a,x)=>a+saldoNo(x),0);
 const hoje=()=>new Date().toLocaleDateString('sv');
+const prox=d=>{if(!d)return null;const dia=+d.slice(8,10),t=new Date();let y=t.getFullYear(),m=t.getMonth();const mk=(yy,mm)=>{const u=new Date(yy,mm+1,0).getDate();return new Date(yy,mm,Math.min(dia,u))};let c=mk(y,m);if(c.toLocaleDateString('sv')<hoje())c=mk(y,m+1);return c.toLocaleDateString('sv')};
 const data=d=>d?new Date(d.length===10?d+'T12:00':d).toLocaleDateString('pt-BR'):'—';
 const dh=d=>d?new Date(d).toLocaleString('pt-BR'):'—';
 const tierNome=n=>TC.find(t=>Number(t.tier_no)===Number(n))?.name||'Ferro';
@@ -96,7 +99,7 @@ const tierUser=id=>TP.find(t=>t.user_id===id)||{points:0,current_tier:1};
 async function load(){
   $('msg').textContent='';
   const {data:{user},error:authError}=await db.auth.getUser();
-  if(authError){$('msg').textContent='Falha na autenticação: '+authError.message;return}
+  if(authError&&!/session/i.test(authError.message)){$('msg').textContent='Falha na autenticação: '+authError.message;return}
   if(!user){$('login').hidden=false;$('app').hidden=true;$('sair').hidden=true;return}
   const specs=[
     ['perfis',db.from('profiles').select('*')],
@@ -141,7 +144,7 @@ function draw(){
   if(aba==='Visão geral'){
     const meses=[...Array(6)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);return d.toLocaleDateString('sv').slice(0,7)});
     const s=meses.map(k=>[k.slice(5)+'/'+k.slice(2,4),soma(x=>m(x.created_at)===k),EP.filter(x=>m(x.paid_at)===k).reduce((a,x)=>a+Number(x.amount),0)]),max=Math.max(1,...s.flatMap(x=>[x[1],x[2]]));
-    const usado=aberto(),lim=CS.card_limit;h=`<div class="card"><h2>💳 Cartão da família</h2><div class="grid">${card('Vencimento',data(CS.due_date))}${card('Total de compras',R(soma(()=>true)))}${card('Total pago',R(soma(()=>true)-usado))}${card('Falta pagar',R(usado))}${card('Limite disponível',lim==null?'Não definido':R(lim-usado),lim==null?'':'de '+R(lim))}</div><p>Situação: <b>${usado===0?'Quitado':CS.due_date&&CS.due_date<hoje()?'Vencido':'Em aberto'}</b></p>${lim!=null&&usado>=Number(lim)?'<p>🚨 Seu limite acabou! Pare de safadar para cima de mim! 😏💳</p>':''}${admin()?'<button data-a="cartao">Configurar cartão</button>':''}</div><div class="grid">${card('Em aberto',R(aberto()))}${card('Vencido',R(venc.reduce((a,x)=>a+saldoNo(x),0)),venc.length+' lançamento(s)')}${card('Compras no mês',R(soma(x=>m(x.created_at)===mes)))}${card('Pago no mês',R(EP.filter(x=>m(x.paid_at)===mes).reduce((a,x)=>a+Number(x.amount),0)))}</div><div class="card"><h2>6 meses: compras e pagamentos</h2><table>${s.map(x=>barra(x[0]+' compras',x[1],max)+barra(x[0]+' pagos',x[2],max,'g')).join('')}</table></div>`;
+    const usado=aberto(),lim=CS.card_limit;h=`<div class="card"><h2>💳 Cartão da família</h2><div class="grid">${card('Próximo vencimento',data(prox(CS.due_date)),'todo dia '+(CS.due_date?+CS.due_date.slice(8,10):'—'))}${card('Total de compras',R(soma(()=>true)))}${card('Total pago',R(soma(()=>true)-usado))}${card('Falta pagar',R(usado))}${card('Limite disponível',lim==null?'Não definido':R(lim-usado),lim==null?'':'de '+R(lim))}</div><p>Situação: <b>${usado===0?'Quitado':'Em aberto'}</b></p>${lim!=null&&usado>=Number(lim)?'<p>🚨 Seu limite acabou! Pare de safadar para cima de mim! 😏💳</p>':''}${admin()?'<button data-a="cartao">Configurar cartão</button>':''}</div><div class="grid">${card('Em aberto',R(aberto()))}${card('Vencido',R(venc.reduce((a,x)=>a+saldoNo(x),0)),venc.length+' lançamento(s)')}${card('Compras no mês',R(soma(x=>m(x.created_at)===mes)))}${card('Pago no mês',R(EP.filter(x=>m(x.paid_at)===mes).reduce((a,x)=>a+Number(x.amount),0)))}</div><div class="card"><h2>6 meses: compras e pagamentos</h2><table>${s.map(x=>barra(x[0]+' compras',x[1],max)+barra(x[0]+' pagos',x[2],max,'g')).join('')}</table></div>`;
     const mx=Math.max(1,...fam.map(p=>aberto(p.id)));h+=`<div class="card"><h2>Pendência por familiar</h2><table>${fam.map(p=>barra(p.username,aberto(p.id),mx)).join('')}</table></div>`;
     const al=fam.filter(p=>p.limite!=null&&aberto(p.id)>=Number(p.limite));h+=`<div class="card"><h2>Alertas</h2>${al.map(p=>`<p>🚨 Seu limite acabou! Pare de safadar para cima de mim! 😏💳 — ${E(p.username)}</p>`).join('')}${venc.map(x=>`<p>Vencido — ${E(nome(x.user_id))}: ${E(x.descricao)} (${data(x.vence)})</p>`).join('')||(!al.length?'Nenhum familiar atingiu o limite.':'')}</div>`;const respostas=admin()?[]:OU.filter(o=>o.user_id===eu?.id&&o.status==='Respondida'&&o.response);if(respostas.length)h+=`<div class="card"><h2>Respostas da ouvidoria</h2>${respostas.map(o=>`<p><b>${E(o.subject)}</b><br>${E(o.response)}</p>`).join('')}</div>`;
   }else if(aba==='Lançamentos'){
@@ -215,7 +218,11 @@ $('cadastrar').onclick=async()=>{
   $('novoNome').value='';$('novoEmail').value='';$('novaSenha').value='';
 };
 $('senha').onkeydown=e=>{if(e.key==='Enter')$('entrar').click()};
-$('sair').onclick=async()=>{await db.auth.signOut();P=[];L=[];eu=null;await load()};
+$('esqueci').onclick=async()=>{const e=$('email').value.trim();if(!e){$('msg').textContent='Digite seu e-mail acima e toque em "Esqueci minha senha".';return}const{error}=await db.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});$('msg').textContent=error?'⚠️ '+error.message:'✅ Se o e-mail existir, enviamos o link para criar uma nova senha.'};
+async function novaSenha(){const v=await pedir('Criar nova senha','<label>Nova senha (mínimo 6 caracteres)</label><input type="password" name="p" minlength="6" required autocomplete="new-password">');if(!v)return;const{error}=await db.auth.updateUser({password:v.p});$('msg').textContent=error?'⚠️ '+error.message:'✅ Senha alterada com sucesso.'}
+$('trocarSenha').onclick=novaSenha;
+db.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')setTimeout(novaSenha,400)});
+$('sair').onclick=async()=>{try{await db.auth.signOut({scope:'local'})}catch(e){}location.reload()};
 load();
 </script>
 </body>
